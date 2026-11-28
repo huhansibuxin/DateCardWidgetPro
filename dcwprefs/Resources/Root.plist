@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>title</key>
+	<string>日期卡片</string>
+	<key>items</key>
+	<array>
+		<dict>
+			<key>cell</key><string>PSGroupCell</string>
+			<key>label</key><string>日期卡片 Pro</string>
+			<key>footerText</key><string>负一屏（左滑最左页）显示磨砂透明日期卡片。修改后自动刷新，无需注销。点击卡片不会跳转 App。</string>
+		</dict>
+		<dict>
+			<key>cell</key><string>PSSwitchCell</string>
+			<key>label</key><string>公历日期</string>
+			<key>key</key><string>showSolarDate</string>
+			<key>default</key><true/>
+			<key>defaults</key><string>com.huhansibuxin.datecardwidgetpro</string>
+			<key>get</key><string>readSetting:</string>
+			<key>set</key><string>writeSetting:forSpecifier:</string>
+		</dict>
+		<dict>
+			<key>cell</key><string>PSSwitchCell</string>
+			<key>label</key><string>农历</string>
+			<key>key</key><string>showLunar</string>
+			<key>default</key><true/>
+			<key>defaults</key><string>com.huhansibuxin.datecardwidgetpro</string>
+			<key>get</key><string>readSetting:</string>
+			<key>set</key><string>writeSetting:forSpecifier:</string>
+		</dict>
+		<dict>
+			<key>cell</key><string>PSSwitchCell</string>
+			<key>label</key><string>星期</string>
+			<key>key</key><string>showWeekday</string>
+			<key>default</key><true/>
+			<key>defaults</key><string>com.huhansibuxin.datecardwidgetpro</string>
+			<key>get</key><string>readSetting:</string>
+			<key>set</key><string>writeSetting:forSpecifier:</string>
+		</dict>
+		<dict>
+			<key>cell</key><string>PSSwitchCell</string>
+			<key>label</key><string>开机时长</string>
+			<key>key</key><string>showUptime</string>
+			<key>default</key><true/>
+			<key>defaults</key><string>com.huhansibuxin.datecardwidgetpro</string>
+			<key>get</key><string>readSetting:</string>
+			<key>set</key><string>writeSetting:forSpecifier:</string>
+		</dict>
+		<dict>
+			<key>cell</key><string>PSGroupCell</string>
+			<key>label</key><string>节日倒计时</string>
+			<key>footerText</key><string>按距离今天最近排序显示。设为 0 则不显示。</string>
+		</dict>
+		<dict>
+			<key>cell</key><string>PSSegmentCell</string>
+			<key>label</key><string>显示数量</string>
+			<key>key</key><string>holidayCount</string>
+			<key>get</key><string>readHolidayCount:</string>
+			<key>set</key><string>setHolidayCount:forSpecifier:</string>
+			<key>segments</key>
+			<array>
+				<string>关</string><string>1</string><string>2</string><string>3</string>
+			</array>
+		</dict>
+		<dict>
+			<key>cell</key><string>PSButtonCell</string>
+			<key>label</key><string>添加自定义节日（生日/纪念日）</string>
+			<key>action</key><string>addCustomHoliday:</string>
+		</dict>
+		<dict>
+			<key>cell</key><string>PSButtonCell</string>
+			<key>label</key><string>清空自定义节日</string>
+			<key>action</key><string>clearCustomHolidays:</string>
+		</dict>
+		<dict>
+			<key>cell</key><string>PSGroupCell</string>
+			<key>footerText</key><string>内置节日（元旦/春节/元宵/清明/劳动/端午/七夕/中秋/重阳/国庆/圣诞）默认启用最近7个；完整列表与自定义节日的保留/删除将在后续版本完善。</string>
+		</dict>
+	</array>
+</dict>
+</plist>

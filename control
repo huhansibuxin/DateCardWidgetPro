@@ -1,0 +1,9 @@
+Package: com.huhansibuxin.datecardwidgetpro
+Name: 日期卡片 Pro
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Description: 负一屏 WidgetKit 日期卡片增强：真磨砂透明背景（渲染层绘制命令归零，同 RemoveWidgetBackground 机制）+ 点击小组件不跳转 App。设置内置于系统设置：公历/农历/星期/开机时长开关、最近节日数 0-3、内置节日勾选、自定义节日（生日/纪念日）。仅作用于我们的小组件 bundle id。roothide 专用。
+Maintainer: huhansibuxin
+Author: huhansibuxin
+Section: Tweaks
+Depends: mobilesubstrate, preferenceloader, ellekit
