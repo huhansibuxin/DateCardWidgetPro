@@ -28,6 +28,10 @@ static void DCWLog(NSString *fmt, ...) {
 
 static DCWCardView *dcwCard = nil;
 
+// 负一屏容器（iOS16 SpringBoard.framework；继承 UIViewController 才有 self.view）
+@interface SBTodayViewController : UIViewController
+@end
+
 // 注入卡片到负一屏容器
 static void DCWInject(id host) {
     if (![host isKindOfClass:[UIView class]]) return;
