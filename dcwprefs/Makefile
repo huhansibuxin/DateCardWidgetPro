@@ -5,7 +5,7 @@ BUNDLE_NAME = DateCardWidgetProPrefs
 DateCardWidgetProPrefs_FILES = DCWRootListController.m
 DateCardWidgetProPrefs_INSTALL_PATH = /Library/PreferenceBundles
 DateCardWidgetProPrefs_FRAMEWORKS = UIKit
-DateCardWidgetProPrefs_CFLAGS = -fobjc-arc -Wno-deprecated-declarations
+DateCardWidgetProPrefs_CFLAGS = -fobjc-arc -Wno-deprecated-declarations -Wno-nullability-completeness -Wno-nullability
 # 不链接 Preferences/AltList 符号，运行时动态解析
 DateCardWidgetProPrefs_LDFLAGS = -Wl,-undefined,dynamic_lookup
 

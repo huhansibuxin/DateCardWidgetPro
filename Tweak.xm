@@ -36,10 +36,14 @@ static void DCWInject(id host) {
         DCWLog(@"already injected");
         return;
     }
-    if (dcwCard) [dcwCard removeFromSuperview];
 
-    dcwCard = [[DCWCardView alloc] initWithFrame:CGRectZero];
-    dcwCard.translatesAutoresizingMaskIntoConstraints = NO;
+    // 复用已存在的卡片（离开再回到负一屏时不重建，避免重复 timer）
+    if (!dcwCard) {
+        dcwCard = [[DCWCardView alloc] initWithFrame:CGRectZero];
+        dcwCard.translatesAutoresizingMaskIntoConstraints = NO;
+    } else {
+        [dcwCard removeFromSuperview];
+    }
     [dcwCard applySettings:[DCWSettings load]];
     [hostView addSubview:dcwCard];
 
@@ -63,14 +67,28 @@ static void DCWOnSettingsChanged(CFNotificationCenterRef center, void *observer,
 
 %hook SBTodayViewController
 
-- (void)viewDidLoad {
+// viewDidAppear：此时 view hierarchy 已建立，KonbanXV 在 iOS 15-16.7.11 实证的最稳注入点
+- (void)viewDidAppear:(BOOL)animated {
     %orig;
-    // 延迟到下一轮 runloop，等系统 subview 布局完再插
-    __weak UIView *weakSelf = self.view;
-    dispatch_async(dispatch_get_main_queue(), ^{
-        UIView *v = weakSelf;
-        if (v) DCWInject(v);
-    });
+    DCWInject(self.view);
+    [self.view bringSubviewToFront:dcwCard];
+}
+
+// 离开负一屏时移除，避免常驻内存
+- (void)viewWillDisappear:(BOOL)animated {
+    %orig;
+    if (dcwCard && dcwCard.superview == self.view) {
+        [dcwCard removeFromSuperview];
+        DCWLog(@"removed on disappear");
+    }
+}
+
+// 旋转/尺寸变化时保持固定位置
+- (void)viewDidLayoutSubviews {
+    %orig;
+    if (dcwCard && dcwCard.superview == self.view) {
+        [self.view bringSubviewToFront:dcwCard];
+    }
 }
 
 %end
