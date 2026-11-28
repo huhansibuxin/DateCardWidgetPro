@@ -39,7 +39,7 @@
 @property (nonatomic, copy) NSString *yearGanzhi;
 @property (nonatomic, copy) NSString *monthName;   // 正月/闰五月...
 @property (nonatomic, copy) NSString *dayName;     // 初一/廿三...
-@property (nonatomic, copy) NSString *compact;     // 十月十九
+- (NSString *)compact;                             // 十月十九（计算属性）
 @end
 
 @interface DCLunarCalendar : NSObject
